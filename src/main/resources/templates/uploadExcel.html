@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.1.1/jquery.min.js"></script>
+        
+
+    <meta charset="ISO-8859-1">
+    <title>Upload Excel File</title>
+    <style>
+        #upload {
+            font-family: Arial, sans-serif; 
+            background-color: #f4f6f8; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            
+        }
+
+        .container {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.1);
+            width: 400px;
+            text-align: center;
+            margin-top:150px; 
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        input[type="file"] {
+            margin-bottom: 20px;
+            padding: 8px;
+            width: 100%;
+        }
+
+        button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        .error {
+            background-color: #f8d7da;
+            color: red;
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+        }
+    </style>
+    
+    
+    
+    
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-light bg-light" id="pos">
+  <a class="navbar-brand" href="/employees">Home</a>
+  <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNavDropdown" aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+    <span class="navbar-toggler-icon"></span>
+  </button>
+  <div class="collapse navbar-collapse" id="navbarNavDropdown">
+    <ul class="navbar-nav">
+     
+      <li class="nav-item dropdown">
+        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+          Transactions
+        </a>
+        <div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
+          <a class="dropdown-item" href="/employees">Add employee</a>
+          <a class="dropdown-item" href="/emplist">update and delete</a>
+          <a class="dropdown-item" href="/reportemp">report</a>
+          <a class="dropdown-item" href="/getFile">add file</a>
+          <a class="dropdown-item" href="/getExcelData">ExcelData</a>
+          <a class="dropdown-item" href="/get">Search by emp number</a>
+        </div>
+      </li>
+    </ul>
+  </div>
+</nav>
+
+<div class="container">
+    <h2>Upload Excel File</h2>
+
+    <div th:if="${error}" class="error">
+        <div th:text="${errorMsg}"></div>
+    </div>
+
+    <form id="upload" action="/uploadFile" method="post" enctype="multipart/form-data">
+        <input type="file" name="file" accept=".xls, .xlsx" required />
+        <br>
+        <button type="submit">Submit</button>
+    </form>
+    
+    
+    <button onclick="ajaxtch()">Submit</button>
+    
+    <p id="pid"></p>
+    <p id="pname"></p>
+    <p id="pdes"></p>
+    
+    
+   
+</div>
+<script type="text/javascript">
+
+function ajaxtch(){
+	
+	let id = 73;
+	
+	$.ajax({
+		url:'/empDetails',
+		type:'GET',
+		data:{id:id},
+		success:function(emp){
+			
+			//alert("adafsdfasf")
+// 			console.log(emp.name)
+			document.getElementById("pid").innerText = emp.name;
+			document.getElementById("pname").innerText = emp.des;
+			document.getElementById("pdes").innerText = emp.sal;
+		},
+		error:function(){
+			console.log("error")
+			//alert("adafsdfasf")
+		}
+	
+	});
+} 
+</script>
+
+
+<script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js"></script>
+
+
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/js/bootstrap.min.js"></script>
+    
+</body>
+</html>
